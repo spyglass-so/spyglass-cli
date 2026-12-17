@@ -5,7 +5,7 @@
 //!
 //! ## Type Categories
 //!
-//! - **Request/Response Types**: 106 types for API operations
+//! - **Request/Response Types**: 105 types for API operations
 //! - **Model Types**: 4 types for data representation
 
 pub mod brands_search_brands_request_ids_item;
@@ -46,7 +46,6 @@ pub mod account_collabs_account_response;
 pub mod account_landing_pages_account_request_show_inactive;
 pub mod account_landing_pages_account_response_landing_pages_item;
 pub mod account_landing_pages_account_response;
-pub mod account_posts_account_request_tagged;
 pub mod account_posts_account_request_post_type;
 pub mod account_posts_account_request_include_transcript;
 pub mod account_posts_account_request_sort_by;
@@ -157,7 +156,6 @@ pub use account_collabs_account_response::CollabsAccountResponse;
 pub use account_landing_pages_account_request_show_inactive::LandingPagesAccountRequestShowInactive;
 pub use account_landing_pages_account_response_landing_pages_item::LandingPagesAccountResponseLandingPagesItem;
 pub use account_landing_pages_account_response::LandingPagesAccountResponse;
-pub use account_posts_account_request_tagged::PostsAccountRequestTagged;
 pub use account_posts_account_request_post_type::PostsAccountRequestPostType;
 pub use account_posts_account_request_include_transcript::PostsAccountRequestIncludeTranscript;
 pub use account_posts_account_request_sort_by::PostsAccountRequestSortBy;

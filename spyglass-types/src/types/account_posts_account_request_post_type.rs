@@ -2,7 +2,7 @@ pub use crate::prelude::*;
 #[allow(unused_imports)]
 use super::*;
 
-/// Only with igUsername. posts (default) or reels. Cannot be combined with tagged. Rejected for other identifiers.
+/// Only with igUsername. posts (default) or reels. Rejected for other identifiers.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum PostsAccountRequestPostType {

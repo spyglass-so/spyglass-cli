@@ -361,8 +361,7 @@ impl AccountClient {
     /// | Field | Details |
     /// | --- | --- |
     /// | `igUsername` | Instagram handle. A leading `@` is ignored. |
-    /// | `tagged` | Optional. `true` returns posts the account is tagged in. Omit it for the account's own posts. Cannot be combined with `postType=reels`. |
-    /// | `postType` | Optional, Instagram only. `posts` (default) or `reels`. Cannot be combined with `tagged`. |
+    /// | `postType` | Optional, Instagram only. `posts` (default) or `reels`. |
     /// | `includeTranscript` | Optional. `true` transcribes each video and returns `transcript`. Omit it or send `false` to skip transcription. The call takes longer. |
     /// | `limit` | Optional. Default 20, max 120. |
     /// | `sortBy` | Ignored. Posts are always most recent. |
@@ -388,10 +387,9 @@ impl AccountClient {
     /// # Arguments
     ///
     /// * `ig_username` - Instagram handle. Exactly one of igUsername, tiktokUsername, or facebookAdLibraryId. A leading @ is ignored. sortBy is ignored.
-    /// * `tiktok_username` - TikTok handle. Exactly one identifier. sortBy is optional: most_recent (default) or popular. A leading @ is ignored. Do not send tagged.
-    /// * `facebook_ad_library_id` - Facebook Ad Library page id. Exactly one identifier. sortBy is optional: most_recent (default) or most_impressions. Do not send tagged.
-    /// * `tagged` - Only with igUsername. true returns posts the account is tagged in. Omit for the account’s own posts.
-    /// * `post_type` - Only with igUsername. posts (default) or reels. Cannot be combined with tagged. Rejected for other identifiers.
+    /// * `tiktok_username` - TikTok handle. Exactly one identifier. sortBy is optional: most_recent (default) or popular. A leading @ is ignored.
+    /// * `facebook_ad_library_id` - Facebook Ad Library page id. Exactly one identifier. sortBy is optional: most_recent (default) or most_impressions.
+    /// * `post_type` - Only with igUsername. posts (default) or reels. Rejected for other identifiers.
     /// * `include_transcript` - true transcribes each video and returns transcript. Omit or false to skip transcription.
     /// * `sort_by` - Optional. With tiktokUsername: most_recent (default) or popular. With facebookAdLibraryId: most_recent (default) or most_impressions. Ignored with igUsername.
     /// * `limit` - Maximum posts to return. Default 20, max 120.
@@ -443,7 +441,6 @@ impl AccountClient {
                         "facebookAdLibraryId",
                         request.facebook_ad_library_id.clone(),
                     )
-                    .serialize("tagged", request.tagged.clone())
                     .serialize("postType", request.post_type.clone())
                     .serialize("includeTranscript", request.include_transcript.clone())
                     .serialize("sortBy", request.sort_by.clone())
